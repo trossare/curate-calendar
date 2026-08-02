@@ -1,6 +1,6 @@
 FROM node:25-slim AS builder
 ENV CI=true
-RUN npm install -g pnpm@latest-10
+RUN npm install -g pnpm@latest-11
 WORKDIR /app
 COPY package.json ./
 COPY pnpm-workspace.yaml ./

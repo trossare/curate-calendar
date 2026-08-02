@@ -60,7 +60,15 @@
 				<span class="font-bold">{calendar.name}</span>
 				<span class="overflow-x-auto overflow-y-hidden whitespace-nowrap">{calendar.url}</span>
 			</a>
-			<div class="flex h-full items-center justify-center pr-2 pl-2">
+			<div class="flex h-full items-center justify-center gap-2 pr-2 pl-2">
+				<button
+					class="rounded-md bg-white pt-1.5 pr-3 pb-1.5 pl-3 hover:bg-gray-200"
+					onclick={() => {
+						window.open(calendar.url);
+					}}
+				>
+					↗
+				</button>
 				<button
 					class="rounded-md bg-white pt-1.5 pr-3 pb-1.5 pl-3 hover:bg-gray-200"
 					onclick={() => {

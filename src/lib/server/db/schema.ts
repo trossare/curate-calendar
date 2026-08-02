@@ -14,7 +14,7 @@ export const Session = sqliteTable('sessions', {
 		.primaryKey()
 		.$defaultFn(() => crypto.randomUUID()),
 	userId: text('user_id')
-		.references(() => User.id)
+		.references(() => User.id, { onDelete: 'cascade' })
 		.notNull()
 });
 
@@ -30,11 +30,13 @@ export const Calendar = sqliteTable('calendars', {
 		.unique()
 		.$defaultFn(() => randomString(32)),
 	userId: text('user_id')
-		.references(() => User.id)
+		.references(() => User.id, { onDelete: 'cascade' })
 		.notNull(),
 	name: text('name').notNull(),
 	url: text('url').notNull(),
-	defaultBehavior: text('default_behavior', { enum: defaultCalendarBehaviorEnum })
+	defaultBehavior: text('default_behavior', {
+		enum: defaultCalendarBehaviorEnum
+	})
 		.default('exclude')
 		.notNull()
 });
@@ -44,7 +46,7 @@ export const Event = sqliteTable('events', {
 		.primaryKey()
 		.$defaultFn(() => crypto.randomUUID()),
 	calendarId: text('calendar_id')
-		.references(() => Calendar.id)
+		.references(() => Calendar.id, { onDelete: 'cascade' })
 		.notNull(),
 	eventUid: text('event_uid').notNull()
 });
