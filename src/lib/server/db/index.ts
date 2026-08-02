@@ -14,13 +14,13 @@ client.pragma('journal_mode = WAL');
 client.pragma('synchronous = NORMAL');
 
 export const db = drizzle({
-	client,
-	schema,
-	relations
+  client,
+  schema,
+  relations,
 });
 
 export function migrateDB() {
-	migrate(db, {
-		migrationsFolder: './drizzle'
-	});
+  migrate(db, {
+    migrationsFolder: './drizzle',
+  });
 }
