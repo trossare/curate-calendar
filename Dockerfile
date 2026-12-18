@@ -1,4 +1,4 @@
-FROM node:26.12.1-trixie AS builder
+FROM node:26.15.1-trixie AS builder
 ENV CI=true
 RUN npm install -g pnpm@12.15.0
 WORKDIR /app
@@ -11,7 +11,7 @@ COPY .env.example .env
 RUN pnpm run build
 RUN pnpm prune --production
 
-FROM node:26.12.1-trixie
+FROM node:26.15.1-trixie
 WORKDIR /app
 COPY --from=builder /app/build build/
 COPY --from=builder /app/node_modules node_modules/
